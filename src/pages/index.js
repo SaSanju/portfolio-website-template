@@ -1,25 +1,29 @@
-import Acomplishments from '../components/Acomplishments/Acomplishments';
-import BgAnimation from '../components/BackgrooundAnimation/BackgroundAnimation';
+import Head from 'next/head';
+import About from '../components/About/About';
+import Credentials from '../components/Credentials/Credentials';
+import Experience from '../components/Experience/Experience';
 import Hero from '../components/Hero/Hero';
+import LogosStrip from '../components/LogosStrip/LogosStrip';
+import Metrics from '../components/Metrics/Metrics';
 import Projects from '../components/Projects/Projects';
-import Technologies from '../components/Technologies/Technologies';
-import Timeline from '../components/TimeLine/TimeLine';
+import Stack from '../components/Stack/Stack';
+import { profile } from '../data/profile';
 import { Layout } from '../layout/Layout';
-import { Section } from '../styles/GlobalComponents';
 
-const Home = () => {
+export default function Home() {
   return (
     <Layout>
-      <Section grid>
-        <Hero />
-        <BgAnimation />
-      </Section>
-      <Timeline />
-      <Technologies />
+      <Head>
+        <title>{`${profile.name} — ${profile.roleLineOne} | ${profile.roleLineTwo}`}</title>
+      </Head>
+      <Hero />
+      <LogosStrip />
+      <Metrics />
+      <About />
+      <Experience />
       <Projects />
-      <Acomplishments />
+      <Stack />
+      <Credentials />
     </Layout>
   );
-};
-
-export default Home;
+}
