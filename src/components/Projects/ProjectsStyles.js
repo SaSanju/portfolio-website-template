@@ -1,112 +1,196 @@
 import styled from 'styled-components';
 
-export const Img = styled.img`
-  width:100%;
-  height:100%;
-  object-fit: cover;
-  overflow: hidden;
-`
-
-export const GridContainer = styled.section`
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-padding: 3rem;
-place-items: center;
-column-gap: 2rem;
-row-gap: 3rem;
-@media ${(props) => props.theme.breakpoints.sm} {
+export const FilterRow = styled.div`
   display: flex;
-  flex-direction: column;
-  padding: 2rem;
-  padding-bottom: 0;
-}
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+`;
 
-`
-export const BlogCard = styled.div`
-  border-radius: 10px;
-  box-shadow: 3px 3px 20px rgba(80, 78, 78, 0.5);
-  text-align: center;
-  width: 400px;
-  @media ${(props) => props.theme.breakpoints.sm} {
-    width: 100%;
+export const FilterButton = styled.button`
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 1.35rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid
+    ${({ $active, theme }) =>
+      $active ? theme.colors.text : theme.colors.border};
+  background: ${({ $active, theme }) =>
+    $active ? theme.colors.text : theme.colors.bg};
+  color: ${({ $active, theme }) =>
+    $active ? '#FFFFFF' : theme.colors.textSecondary};
+  transition: all 180ms ease;
+
+  &:hover {
+    border-color: ${(props) => props.theme.colors.text};
+    color: ${({ $active, theme }) => ($active ? '#FFFFFF' : theme.colors.text)};
   }
 `;
-export const TitleContent = styled.div`
-  text-align: center;
-  z-index: 20;
-  width: 100%;
 
+export const ProjectsGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
 `;
 
-
-export const HeaderThree = styled.h3`
-  font-weight: 500;
-  letter-spacing: 2px;
-  color: #9cc9e3;
-  padding: .5rem 0;
-  font-size: ${(props) => props.title ? '3rem' : '2rem'};
-`;
-
-export const Hr = styled.hr`
-  width: 50px;
-  height: 3px;
-  margin: 20px auto;
-  border: 0;
-  background: #d0bb57;
-`;
-
-export const Intro = styled.div`
-  width: 170px;
-  margin: 0 auto;
-  color: #dce3e7;
-  font-family: 'Droid Serif', serif;
-  font-size: 13px;
-  font-style: italic;
-  line-height: 18px;
-`;
-
-
-export const CardInfo = styled.p`
-  width: 100%;
-  padding: 0 50px;
-  color: #e4e6e7;
-  font-style: 2rem;
-  line-height: 24px;
-  text-align: justify;
-  @media ${(props) => props.theme.breakpoints.sm} {
-    padding:.3rem
-  
-}
-`;
-
-
-export const UtilityList = styled.ul`
-  list-style-type: none;
-  padding: 0;
+export const ProjectCard = styled.article`
+  position: relative;
   display: flex;
-  justify-content: space-around;
-  margin: 2.5rem 0;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 22px;
+  background: ${(props) => props.theme.colors.bg};
+  border: 1px solid ${(props) => props.theme.colors.border};
+  overflow: hidden;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms ease,
+    border-color 260ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(43, 33, 216, 0.08),
+      transparent 55%
+    );
+    transition: opacity 280ms ease;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: ${(props) => props.theme.shadows.card};
+    border-color: ${(props) => props.theme.colors.borderStrong};
+
+    &::before {
+      opacity: 1;
+    }
+  }
 `;
 
-export const ExternalLinks = styled.a`
-color:#d4c0c0;
-font-size: 1.6rem;
-padding:1rem 1.5rem;
-background: #6b3030;
-border-radius: 15px;
-transition: 0.5s;
-&:hover{
-  background: #801414;
+export const PreviewWrap = styled.div`
+  height: 236px;
+  width: 100%;
+  border-bottom: 1px solid ${(props) => props.theme.colors.border};
+  overflow: hidden;
+  background: ${(props) => props.theme.colors.bg};
 
-}
+  & > div,
+  & > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ${ProjectCard}:hover & > div,
+  ${ProjectCard}:hover & > img {
+    transform: scale(1.035);
+  }
 `;
 
-export const TagList = styled.ul`
-display: flex;
-justify-content: space-around;
-padding: 2rem;
-`
-export const Tag = styled.li`
-color: #d8bfbf;
-font-size: 1.5rem;
-`
+export const CardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px 26px 26px;
+`;
+
+export const CardTop = styled.div`
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+`;
+
+export const CardTitle = styled.h3`
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: ${(props) => props.theme.colors.text};
+`;
+
+export const CardYear = styled.span`
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: ${(props) => props.theme.colors.textMuted};
+  white-space: nowrap;
+`;
+
+export const CardSubtitle = styled.p`
+  font-size: 1.38rem;
+  font-weight: 500;
+  color: ${(props) => props.theme.colors.accent};
+  margin-bottom: 10px;
+`;
+
+export const CardDesc = styled.p`
+  font-size: 1.45rem;
+  line-height: 1.62;
+  color: ${(props) => props.theme.colors.textSecondary};
+  margin-bottom: 20px;
+  flex: 1;
+`;
+
+export const TagRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+`;
+
+export const Tag = styled.span`
+  font-size: 1.2rem;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: ${(props) => props.theme.colors.surface};
+  color: ${(props) => props.theme.colors.textSecondary};
+  border: 1px solid ${(props) => props.theme.colors.border};
+`;
+
+export const CardActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid ${(props) => props.theme.colors.border};
+`;
+
+export const ActionLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: ${({ $primary, theme }) =>
+    $primary ? theme.colors.text : theme.colors.textSecondary};
+  padding: ${({ $primary }) => ($primary ? '7px 14px' : '7px 6px')};
+  border-radius: 999px;
+  background: ${({ $primary, theme }) =>
+    $primary ? theme.colors.surface : 'transparent'};
+  border: 1px solid
+    ${({ $primary, theme }) =>
+      $primary ? theme.colors.border : 'transparent'};
+  transition: all 180ms ease;
+
+  &:hover {
+    color: ${(props) => props.theme.colors.text};
+    background: ${({ $primary, theme }) =>
+      $primary ? theme.colors.surfaceHover : 'transparent'};
+    transform: translateY(-1px);
+  }
+`;

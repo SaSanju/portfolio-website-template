@@ -1,15 +1,16 @@
-import React from 'react'
+import React from 'react';
+import Footer from '../components/Footer/Footer';
+import Navbar from '../components/Navbar/Navbar';
+import Preloader from '../components/Preloader/Preloader';
+import { MainContent, PageShell } from './LayoutStyles';
 
-import Footer from '../components/Footer/Footer'
-import Header from '../components/Header/Header'
-import { Container } from './LayoutStyles'
-
-export const Layout = ({children}) => {
+export const Layout = ({ children }) => {
   return (
-    <Container>
-     <Header/>
-     <main>{children}</main> 
-     <Footer/>
-    </Container>
-  )
-}
+    <PageShell>
+      <Preloader />
+      <Navbar />
+      <MainContent>{children}</MainContent>
+      <Footer />
+    </PageShell>
+  );
+};
